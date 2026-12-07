@@ -1237,6 +1237,15 @@ body:has(.daily-banner) .store-status-tab {
   font-size: 0.88rem;
 }
 
+.updates__join {
+  min-width: 0;
+}
+
+.updates__join p {
+  margin: 0.65rem 0 0;
+  font-size: 0.88rem;
+}
+
 .updates form > .form-error {
   color: #9d1c28;
   font-weight: 700;

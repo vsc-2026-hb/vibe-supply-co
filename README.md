@@ -51,29 +51,11 @@ pnpm install
 pnpm dev
 ```
 
-The regular Vite server renders the site, but the Resend signup endpoint runs as a Vercel function. Use `vercel dev` when testing the signup flow locally.
+## Contact forms
 
-## Resend and Vercel
-
-The store-updates form saves a Resend contact and emails a notice to the store. The collaboration
-form emails the request to the store. The Environment Variables decide which Resend account is used.
-
-To connect a Resend account:
-
-1. Create the account with `vibesupplypg@gmail.com`, or verify a Vibe-owned domain in it.
-2. Create a **full-access** API key. A sending-only key cannot save contacts, so signup would fail.
-3. Set the variables below on the Vercel project, replacing or deleting any older values.
-4. Redeploy, then submit both forms once and confirm the notices arrive.
-
-- `RESEND_API_KEY` — the key (required)
-- `RESEND_NOTIFY_EMAIL` — where notices go; defaults to `vibesupplypg@gmail.com`
-- `RESEND_FROM_EMAIL` — an address on a verified domain. If unset, mail is sent from
-  `onboarding@resend.dev`, which delivers **only to the Resend account owner's email**.
-- `RESEND_TOPIC_ID` — optional topic for tracking opt-ins. It must belong to the same account as
-  the key, or signup fails.
-
-The API key must stay server-side and must never use a `VITE_` prefix. Verify a Vibe-owned domain
-before sending confirmations or broadcasts to subscribers.
+There is no email service or server code. The footer **Email us to join** button and the
+collaboration form open the visitor's own email app, addressed to `vibesupplypg@gmail.com`.
+Nothing arrives until the visitor presses send.
 
 ## Store directions and footer
 
@@ -95,9 +77,7 @@ message retained in the top status strip and available to screen readers.
 Both displays share the same status and refresh each minute and on window focus, using Punta Gorda's
 timezone. The tab links back to the top store-details card; reduced-motion settings remove the slide.
 
-The shared footer begins with a contrasting aqua **In the loop** signup band. On mobile the email
-field and Subscribe button stay on one compact row. The existing subscription endpoint, honeypot,
-loading, error and confirmation behavior are retained. The after-hours phone line is in the footer;
+The shared footer begins with a contrasting aqua **In the loop** band. The after-hours phone line is in the footer;
 the former standalone hours/after-hours box has been removed.
 
 ## Shop announcements
@@ -141,7 +121,7 @@ The day is selected using Punta Gorda's `America/New_York` date, regardless of
 the visitor's timezone.
 It checks on minute boundaries and when the tab regains focus or visibility,
 so an open page updates when the local day changes. It does not rely on cookies.
-The rotation is active now and uses the exact text from Amber's weekday mockups:
+The rotation is active now and uses the exact text from the owner's weekday mockups:
 
 - GUMMY MONDAY ~ $2.50 OFF TREEHOUSE GUMMIES
 - TUCK IT TUESDAY - BOGO ROLL
@@ -151,7 +131,7 @@ The rotation is active now and uses the exact text from Amber's weekday mockups:
 - SPOOKTACULAR SATURDAY
 - SUNDAY • VIBE DAY ~ $2 OFF VIBE MERCH
 
-Amber clarified that Monday refers to gummy candy, Tuesday to bread, and Wednesday
+The owner clarified that Monday refers to gummy candy, Tuesday to bread, and Wednesday
 to buying three Dumplings for a $5 discount. The public banners intentionally
 retain the exact teaser wording instead of adding those details. The top strip
 hides automatically after October; no extra Friday/Saturday offer is inferred.

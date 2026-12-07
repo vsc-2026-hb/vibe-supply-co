@@ -410,76 +410,16 @@ function Hours({ variant = '' }) {
 }
 
 function FooterSignup() {
-  const [email, setEmail] = useState('')
-  const [submitted, setSubmitted] = useState(false)
-  const [submitting, setSubmitting] = useState(false)
-  const [formError, setFormError] = useState('')
-
-  async function handleSubmit(event) {
-    event.preventDefault()
-    setSubmitting(true)
-    setFormError('')
-
-    try {
-      const form = new FormData(event.currentTarget)
-      const response = await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email,
-          company: form.get('company'),
-        }),
-      })
-      const result = await response.json()
-
-      if (!response.ok) {
-        throw new Error(result.error || 'We could not add you right now. Please try again.')
-      }
-
-      setSubmitted(true)
-    } catch (error) {
-      setFormError(error instanceof Error ? error.message : 'We could not add you right now. Please try again.')
-    } finally {
-      setSubmitting(false)
-    }
-  }
-
   return (
     <section className="footer-signup" aria-labelledby="footer-signup-title">
       <div className="updates" id="updates">
         <h2 id="footer-signup-title">In the loop <ArrowIcon /></h2>
-        {submitted ? (
-          <div className="form-success" role="status">
-            <strong>You&apos;re on the list.</strong>
-            <span>See you at the shop.</span>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit}>
-            <label htmlFor="email">Email address</label>
-            <div className="form-honeypot" aria-hidden="true">
-              <label htmlFor="company">Company</label>
-              <input id="company" name="company" type="text" tabIndex="-1" autoComplete="off" />
-            </div>
-            <div className="form-row">
-              <input
-                id="email"
-                name="email"
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="Email address"
-                autoComplete="email"
-                required
-                disabled={submitting}
-              />
-              <button type="submit" disabled={submitting}>
-                {submitting ? 'Joining…' : 'Subscribe'}
-              </button>
-            </div>
-            <p>New drops, pop-up events, and the occasional deal. Unsubscribe anytime.</p>
-            {formError ? <p className="form-error" role="alert">{formError}</p> : null}
-          </form>
-        )}
+        <div className="updates__join">
+          <a className="button button--coral" href="mailto:vibesupplypg@gmail.com?subject=Add%20me%20to%20Vibe%20updates">
+            Email us to join
+          </a>
+          <p>New drops, pop-up events, and the occasional deal.</p>
+        </div>
       </div>
     </section>
   )
@@ -547,34 +487,35 @@ function Footer({ innerPage = false }) {
 
 function CollaboratePage() {
   const [vendorType, setVendorType] = useState('food-truck')
-  const [submitted, setSubmitted] = useState(false)
-  const [submitting, setSubmitting] = useState(false)
-  const [formError, setFormError] = useState('')
+  const [emailOpened, setEmailOpened] = useState(false)
 
-  async function handleVendorSubmit(event) {
+  function handleVendorSubmit(event) {
     event.preventDefault()
-    setSubmitting(true)
-    setFormError('')
+    const form = new FormData(event.currentTarget)
+    const field = (name) => String(form.get(name) || '').trim() || 'Not provided'
+    const typeLabel = vendorType === 'food-truck' ? 'Food truck' : 'Pop-up shop'
+    const subject = `New ${typeLabel.toLowerCase()} request — ${field('businessName')}`
+    const body = [
+      `Collaboration type: ${typeLabel}`,
+      `Business name: ${field('businessName')}`,
+      `Contact name: ${field('contactName')}`,
+      `Email: ${field('email')}`,
+      `Phone: ${field('phone')}`,
+      `Website or social: ${field('websiteOrSocial')}`,
+      `Preferred date: ${field('preferredDate')}`,
+      '',
+      'What they serve or sell:',
+      field('offering'),
+      '',
+      'Setup size and power needs:',
+      field('setupNeeds'),
+      '',
+      'Anything else:',
+      field('notes'),
+    ].join('\r\n')
 
-    try {
-      const payload = Object.fromEntries(new FormData(event.currentTarget))
-      const response = await fetch('/api/vendor-request', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-      const result = await response.json()
-
-      if (!response.ok) {
-        throw new Error(result.error || 'We could not send your request right now. Please try again.')
-      }
-
-      setSubmitted(true)
-    } catch (error) {
-      setFormError(error instanceof Error ? error.message : 'We could not send your request right now. Please try again.')
-    } finally {
-      setSubmitting(false)
-    }
+    window.location.href = `mailto:vibesupplypg@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    setEmailOpened(true)
   }
 
   return (
@@ -618,99 +559,87 @@ function CollaboratePage() {
           </section>
 
           <section className="vendor-request" id="vendor-request" aria-labelledby="vendor-request-title">
-            {submitted ? (
-              <div className="vendor-success" role="status">
-                <div className="vendor-success__mark" aria-hidden="true">✓</div>
-                <div>
-                  <h2 id="vendor-request-title">Thanks! We got your request.</h2>
-                  <p>We&apos;ll review your info and reach out soon.</p>
+            <div className="vendor-form-card">
+              <h2 id="vendor-request-title">Tell us what you bring.</h2>
+              <form onSubmit={handleVendorSubmit}>
+                <fieldset className="vendor-type-fieldset">
+                  <legend>Collaboration type <span aria-hidden="true">*</span></legend>
+                  <div className="vendor-type-options">
+                    <label className={`vendor-type-option vendor-type-option--truck ${vendorType === 'food-truck' ? 'vendor-type-option--selected' : ''}`}>
+                      <input
+                        type="radio"
+                        name="collaborationType"
+                        value="food-truck"
+                        checked={vendorType === 'food-truck'}
+                        onChange={(event) => setVendorType(event.target.value)}
+                      />
+                      <FoodTruckIcon />
+                      <span>Food truck</span>
+                    </label>
+                    <label className={`vendor-type-option vendor-type-option--popup ${vendorType === 'pop-up' ? 'vendor-type-option--selected' : ''}`}>
+                      <input
+                        type="radio"
+                        name="collaborationType"
+                        value="pop-up"
+                        checked={vendorType === 'pop-up'}
+                        onChange={(event) => setVendorType(event.target.value)}
+                      />
+                      <PopUpIcon />
+                      <span>Pop-up shop</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div className="vendor-form-grid">
+                  <label className="vendor-field vendor-field--wide">
+                    <span>Business name <b aria-hidden="true">*</b></span>
+                    <input name="businessName" type="text" autoComplete="organization" maxLength="120" required />
+                  </label>
+                  <label className="vendor-field vendor-field--wide">
+                    <span>Contact name <b aria-hidden="true">*</b></span>
+                    <input name="contactName" type="text" autoComplete="name" maxLength="120" required />
+                  </label>
+                  <label className="vendor-field">
+                    <span>Email <b aria-hidden="true">*</b></span>
+                    <input name="email" type="email" autoComplete="email" maxLength="254" required />
+                  </label>
+                  <label className="vendor-field">
+                    <span>Phone <b aria-hidden="true">*</b></span>
+                    <input name="phone" type="tel" autoComplete="tel" maxLength="40" required />
+                  </label>
+                  <label className="vendor-field vendor-field--wide">
+                    <span>Website or social</span>
+                    <input name="websiteOrSocial" type="text" placeholder="Website or @handle" maxLength="200" />
+                  </label>
+                  <label className="vendor-field vendor-field--wide">
+                    <span>Preferred date <b aria-hidden="true">*</b></span>
+                    <input name="preferredDate" type="text" placeholder="A date, month, or flexible" maxLength="100" required />
+                  </label>
+                  <label className="vendor-field vendor-field--wide">
+                    <span>What do you serve or sell? <b aria-hidden="true">*</b></span>
+                    <textarea name="offering" rows="3" maxLength="1200" required />
+                  </label>
+                  <label className="vendor-field vendor-field--wide">
+                    <span>Setup size and power needs <b aria-hidden="true">*</b></span>
+                    <textarea name="setupNeeds" rows="3" placeholder="For example: 10×10 tent, 15-foot truck, or 110V power" maxLength="1200" required />
+                  </label>
+                  <label className="vendor-field vendor-field--wide">
+                    <span>Anything else we should know?</span>
+                    <textarea name="notes" rows="4" maxLength="2000" />
+                  </label>
                 </div>
-                <a className="button button--coral" href="/">Back to the shop</a>
-              </div>
-            ) : (
-              <div className="vendor-form-card">
-                <h2 id="vendor-request-title">Tell us what you bring.</h2>
-                <form onSubmit={handleVendorSubmit}>
-                  <div className="form-honeypot" aria-hidden="true">
-                    <label htmlFor="vendor-website">Leave this field blank</label>
-                    <input id="vendor-website" name="website" type="text" tabIndex="-1" autoComplete="off" />
-                  </div>
 
-                  <fieldset className="vendor-type-fieldset">
-                    <legend>Collaboration type <span aria-hidden="true">*</span></legend>
-                    <div className="vendor-type-options">
-                      <label className={`vendor-type-option vendor-type-option--truck ${vendorType === 'food-truck' ? 'vendor-type-option--selected' : ''}`}>
-                        <input
-                          type="radio"
-                          name="collaborationType"
-                          value="food-truck"
-                          checked={vendorType === 'food-truck'}
-                          onChange={(event) => setVendorType(event.target.value)}
-                        />
-                        <FoodTruckIcon />
-                        <span>Food truck</span>
-                      </label>
-                      <label className={`vendor-type-option vendor-type-option--popup ${vendorType === 'pop-up' ? 'vendor-type-option--selected' : ''}`}>
-                        <input
-                          type="radio"
-                          name="collaborationType"
-                          value="pop-up"
-                          checked={vendorType === 'pop-up'}
-                          onChange={(event) => setVendorType(event.target.value)}
-                        />
-                        <PopUpIcon />
-                        <span>Pop-up shop</span>
-                      </label>
-                    </div>
-                  </fieldset>
-
-                  <div className="vendor-form-grid">
-                    <label className="vendor-field vendor-field--wide">
-                      <span>Business name <b aria-hidden="true">*</b></span>
-                      <input name="businessName" type="text" autoComplete="organization" maxLength="120" required />
-                    </label>
-                    <label className="vendor-field vendor-field--wide">
-                      <span>Contact name <b aria-hidden="true">*</b></span>
-                      <input name="contactName" type="text" autoComplete="name" maxLength="120" required />
-                    </label>
-                    <label className="vendor-field">
-                      <span>Email <b aria-hidden="true">*</b></span>
-                      <input name="email" type="email" autoComplete="email" maxLength="254" required />
-                    </label>
-                    <label className="vendor-field">
-                      <span>Phone <b aria-hidden="true">*</b></span>
-                      <input name="phone" type="tel" autoComplete="tel" maxLength="40" required />
-                    </label>
-                    <label className="vendor-field vendor-field--wide">
-                      <span>Website or social</span>
-                      <input name="websiteOrSocial" type="text" placeholder="Website or @handle" maxLength="200" />
-                    </label>
-                    <label className="vendor-field vendor-field--wide">
-                      <span>Preferred date <b aria-hidden="true">*</b></span>
-                      <input name="preferredDate" type="text" placeholder="A date, month, or flexible" maxLength="100" required />
-                    </label>
-                    <label className="vendor-field vendor-field--wide">
-                      <span>What do you serve or sell? <b aria-hidden="true">*</b></span>
-                      <textarea name="offering" rows="3" maxLength="1200" required />
-                    </label>
-                    <label className="vendor-field vendor-field--wide">
-                      <span>Setup size and power needs <b aria-hidden="true">*</b></span>
-                      <textarea name="setupNeeds" rows="3" placeholder="For example: 10×10 tent, 15-foot truck, or 110V power" maxLength="1200" required />
-                    </label>
-                    <label className="vendor-field vendor-field--wide">
-                      <span>Anything else we should know?</span>
-                      <textarea name="notes" rows="4" maxLength="2000" />
-                    </label>
-                  </div>
-
-                  <button className="button button--coral vendor-submit" type="submit" disabled={submitting}>
-                    {submitting ? 'Sending…' : 'Send collaboration request'}
-                  </button>
-                  <p className="vendor-form-note">We&apos;ll only use these details to review your request and contact you about Vibe events.</p>
-                  {formError ? <p className="vendor-form-error" role="alert">{formError}</p> : null}
-                </form>
-              </div>
-            )}
+                <button className="button button--coral vendor-submit" type="submit">
+                  Email collaboration request
+                </button>
+                <p className="vendor-form-note">This opens your email app with your request filled in. Press send there.</p>
+                {emailOpened ? (
+                  <p className="vendor-form-note" role="status">
+                    If nothing opened, email us at <a href="mailto:vibesupplypg@gmail.com">vibesupplypg@gmail.com</a>.
+                  </p>
+                ) : null}
+              </form>
+            </div>
           </section>
 
           <section className="collab-values" aria-label="What to expect">

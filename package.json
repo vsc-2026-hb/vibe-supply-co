@@ -15,7 +15,6 @@
     "@vitejs/plugin-react": "^5.0.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "resend": "^6.18.1",
     "vite": "^7.0.4"
   },
   "devDependencies": {
