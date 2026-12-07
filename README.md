@@ -55,24 +55,25 @@ The regular Vite server renders the site, but the Resend signup endpoint runs as
 
 ## Resend and Vercel
 
-The store-updates form creates or updates a Resend contact and opts that contact into the public
-**Vibe Store Updates** topic. The topic's name and description live in Resend, not in this repo, and
-subscribers see both on the preference and unsubscribe pages — change them there, not here.
+The store-updates form saves a Resend contact and emails a notice to the store. The collaboration
+form emails the request to the store. The Environment Variables decide which Resend account is used.
 
-`RESEND_TOPIC_ID` must match a topic that actually exists in the Resend account the API key belongs
-to. It drifted once: the committed fallback pointed at a deleted topic while production set no
-override, so every signup hit an ID that returned 404. If you rebuild the topic, update the Vercel
-env var and the fallback in `api/subscribe.js` together.
-New-signup admin notifications include the canonical Vibe support email, phone, and postal address.
+To connect a Resend account:
 
-Add these Environment Variables to the Vercel project for Production, Preview, and Development:
+1. Create the account with `vibesupplypg@gmail.com`, or verify a Vibe-owned domain in it.
+2. Create a **full-access** API key. A sending-only key cannot save contacts, so signup would fail.
+3. Set the variables below on the Vercel project, replacing or deleting any older values.
+4. Redeploy, then submit both forms once and confirm the notices arrive.
 
-- `RESEND_API_KEY` — a full-access key from the FAS Motorsports Resend account (required)
-- `RESEND_TOPIC_ID` — `63f281c0-b99e-4a94-9840-d4f2613d5778`
-- `RESEND_NOTIFY_EMAIL` — `vibesupplypg@gmail.com` to receive private signup notices (optional)
-- `RESEND_FROM_EMAIL` — `Vibe Website <website@updates.fasmotorsports.com>` (optional)
+- `RESEND_API_KEY` — the key (required)
+- `RESEND_NOTIFY_EMAIL` — where notices go; defaults to `vibesupplypg@gmail.com`
+- `RESEND_FROM_EMAIL` — an address on a verified domain. If unset, mail is sent from
+  `onboarding@resend.dev`, which delivers **only to the Resend account owner's email**.
+- `RESEND_TOPIC_ID` — optional topic for tracking opt-ins. It must belong to the same account as
+  the key, or signup fails.
 
-The API key must stay server-side and must never use a `VITE_` prefix. The currently verified Resend domain belongs to FAS Motorsports, so the integration only uses it for private admin notifications. Verify a Vibe-owned domain in Resend before sending branded confirmations or broadcasts to subscribers.
+The API key must stay server-side and must never use a `VITE_` prefix. Verify a Vibe-owned domain
+before sending confirmations or broadcasts to subscribers.
 
 ## Store directions and footer
 

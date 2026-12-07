@@ -123,7 +123,7 @@ export default async function handler(request, response) {
   try {
     const { error } = await resend.emails.send(
       {
-        from: process.env.RESEND_FROM_EMAIL || 'Vibe Website <website@updates.fasmotorsports.com>',
+        from: process.env.RESEND_FROM_EMAIL || 'Vibe Website <onboarding@resend.dev>',
         to: [notifyEmail],
         replyTo: submission.email,
         subject: `New ${typeLabel.toLowerCase()} request — ${submission.businessName.replace(/[\r\n]/g, ' ')}`,

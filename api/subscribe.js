@@ -1,6 +1,5 @@
 import { Resend } from 'resend'
 
-const VIBE_TOPIC_ID = '63f281c0-b99e-4a94-9840-d4f2613d5778'
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
 const RATE_LIMIT_MAX = 5
 const attempts = new Map()
@@ -69,9 +68,10 @@ export default async function handler(request, response) {
   }
 
   const resend = new Resend(process.env.RESEND_API_KEY)
-  const topicId = process.env.RESEND_TOPIC_ID || VIBE_TOPIC_ID
+  const topicId = process.env.RESEND_TOPIC_ID
   const notifyEmail = process.env.RESEND_NOTIFY_EMAIL || 'vibesupplypg@gmail.com'
-  const topicPreference = [{ id: topicId, subscription: 'opt_in' }]
+  // Topics belong to one Resend account, so there is no built-in default.
+  const topicPreference = topicId ? [{ id: topicId, subscription: 'opt_in' }] : undefined
 
   try {
     const { data: existingContact, error: lookupError } = await resend.contacts.get({ email })
@@ -90,7 +90,7 @@ export default async function handler(request, response) {
       created = true
     } else if (lookupError) {
       throw new Error(`Contact lookup failed: ${lookupError.name}`)
-    } else {
+    } else if (topicPreference) {
       const { error: topicError } = await resend.contacts.topics.update({
         id: existingContact.id,
         topics: topicPreference,
@@ -102,7 +102,7 @@ export default async function handler(request, response) {
     if (created && notifyEmail) {
       const { error: notificationError } = await resend.emails.send(
         {
-          from: process.env.RESEND_FROM_EMAIL || 'Vibe Website <website@updates.fasmotorsports.com>',
+          from: process.env.RESEND_FROM_EMAIL || 'Vibe Website <onboarding@resend.dev>',
           to: [notifyEmail],
           replyTo: email,
           subject: 'New Vibe subscriber',
