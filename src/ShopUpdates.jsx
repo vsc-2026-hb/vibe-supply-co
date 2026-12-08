@@ -1,20 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { getStoreDay } from './storeHours'
 import './shop-updates.css'
 
 const CALENDAR_IMAGE = '/products/dumpling-advent-calendar.jpg'
 const OCTOBER_OFFER_END = new Date('2026-11-01T00:00:00-04:00').getTime()
-const GENERAL_ANNOUNCEMENT = 'October Specials • Different Deals Everyday'
 const BANNER_ROTATION_MS = 6000
 
-const DAILY_ANNOUNCEMENTS = [
-  'SUNDAY • VIBE DAY ~ $2 OFF VIBE MERCH',
-  'GUMMY MONDAY ~ $2.50 OFF TREEHOUSE GUMMIES',
-  'TUCK IT TUESDAY - BOGO ROLL',
-  'WRAP IT WEDNESDAY • BUY 3 GET 5',
-  'COLLAB THURSDAY - SEE DETAILS',
-  'FIRE EM’ UP FRIDAY',
-  'SPOOKTACULAR SATURDAY',
+const SPECIALS = [
+  'BERI CLIQ • MIX AND MATCH ANY 5 FOR $55 — BATTERY COUNTS AS ONE OF THE 5',
+  'BUY 2 GET 1 HALF OFF • ALL VAPES EXCEPT $5 VAPES',
 ]
 
 function useShopClock() {
@@ -41,25 +34,15 @@ function useShopClock() {
 }
 
 export function DailyBanner() {
-  const now = useShopClock()
-  const today = getStoreDay(new Date(now))
-
-  if (today.date >= '2026-11-01') return null
-
   return (
     <div className="daily-banner-space">
-      <DailyBannerRotation key={today.date} dayIndex={today.dayIndex} />
+      <DailyBannerRotation />
     </div>
   )
 }
 
-function DailyBannerRotation({ dayIndex }) {
+function DailyBannerRotation() {
   const [slide, setSlide] = useState(0)
-  const [detailsOpen, setDetailsOpen] = useState(false)
-  const arrowButton = useRef(null)
-  const detailsButton = useRef(null)
-  const announcement = DAILY_ANNOUNCEMENTS[dayIndex]
-  const [thursdayLabel, thursdayAction] = announcement.split(' - ')
 
   useEffect(() => {
     const timer = window.setInterval(() => setSlide((current) => 1 - current), BANNER_ROTATION_MS)
@@ -67,66 +50,35 @@ function DailyBannerRotation({ dayIndex }) {
   }, [])
 
   const nextSlide = () => {
-    setDetailsOpen(false)
     setSlide((current) => 1 - current)
   }
 
   return (
     <aside
-      className={`daily-banner${slide === 0 ? ' daily-banner--preview' : dayIndex === 0 ? ' daily-banner--offer' : ''}`}
+      className={`daily-banner${slide === 0 ? ' daily-banner--preview' : ' daily-banner--offer'}`}
       role="region"
       aria-roledescription="carousel"
-      aria-label="October specials"
-      onKeyDown={(event) => {
-        if (event.key === 'Escape' && detailsOpen) {
-          setDetailsOpen(false)
-          if (slide === 1) detailsButton.current?.focus()
-          else arrowButton.current?.focus()
-        }
-      }}
+      aria-label="Specials"
     >
       <div className="daily-banner__row">
         <div className="daily-banner__viewport" aria-live="off">
           <div className="daily-banner__track" style={{ transform: `translateX(-${slide * 100}%)` }}>
-            <div className="daily-banner__slide" role="group" aria-roledescription="slide" aria-label="1 of 2" aria-hidden={slide !== 0} inert={slide !== 0}>
-              <span>{GENERAL_ANNOUNCEMENT}</span>
-            </div>
-            <div className="daily-banner__slide" role="group" aria-roledescription="slide" aria-label="2 of 2" aria-hidden={slide !== 1} inert={slide !== 1}>
-              {dayIndex === 4 ? (
-                <button
-                  className="daily-banner__details"
-                  ref={detailsButton}
-                  type="button"
-                  aria-expanded={detailsOpen}
-                  aria-controls="daily-banner-details"
-                  onClick={() => setDetailsOpen((current) => !current)}
-                >
-                  {thursdayLabel} - <span>{thursdayAction}</span>
-                </button>
-              ) : <span>{announcement}</span>}
-            </div>
+            {SPECIALS.map((special, index) => (
+              <div className="daily-banner__slide" key={special} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${SPECIALS.length}`} aria-hidden={slide !== index} inert={slide !== index}>
+                <span>{special}</span>
+              </div>
+            ))}
           </div>
         </div>
         <button
           className="daily-banner__arrow"
-          ref={arrowButton}
           type="button"
-          aria-label={slide === 0 ? "Show today's deal" : 'Show October specials'}
+          aria-label={slide === 0 ? 'Show second special' : 'Show first special'}
           onClick={nextSlide}
         >
           <span aria-hidden="true">➜</span>
         </button>
       </div>
-      {detailsOpen && (
-        <div className="daily-banner__panel" id="daily-banner-details">
-          <p>Steps (must complete in store):</p>
-          <ol>
-            <li>Like us on social media</li>
-            <li>Follow us on social media</li>
-            <li>Leave us a Google review</li>
-          </ol>
-        </div>
-      )}
     </aside>
   )
 }
