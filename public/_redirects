@@ -1,0 +1,9 @@
+# Cloudflare Pages redirects for vibesupplyco.org
+# Drop this file in the repo at public/_redirects (Vite copies public/ into dist/).
+# Rules run top to bottom, first match wins.
+# /hemp on its own bounces home; the QR-only pages serve the app so React can render them.
+/hemp / 302
+/support /index.html 200
+/collaborate /index.html 200
+/coa/* /index.html 200
+/hemp/* /index.html 200

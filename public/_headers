@@ -1,0 +1,10 @@
+# Cloudflare Pages headers for vibesupplyco.org
+# Drop this file in the repo at public/_headers (Vite copies public/ into dist/).
+# Keeps the QR-only hemp/COA pages and the lab PDFs out of search results,
+# same as the old vercel.json headers did.
+/hemp/*
+  X-Robots-Tag: noindex, nofollow
+/coa/*
+  X-Robots-Tag: noindex, nofollow
+/assets/*.pdf
+  X-Robots-Tag: noindex, nofollow
