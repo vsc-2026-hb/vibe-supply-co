@@ -198,7 +198,6 @@ function HeroStoreDetails() {
 function Hero() {
   return (
     <section className="hero" id="top">
-      <DailyBanner />
       <Header />
       <CalendarBanner />
       <StoreStatus />
@@ -836,12 +835,13 @@ export default function App() {
     </>
   )
   if (isCoaPage) return <><CoaPage product={coaProduct} /><MobileNavigation innerPage /></>
-  if (isCollaboratePage) return <><AgeGate /><CollaboratePage /><MobileNavigation innerPage /></>
-  if (isSupportPage) return <><AgeGate /><SupportPage /><MobileNavigation innerPage /></>
+  if (isCollaboratePage) return <><AgeGate /><DailyBanner /><CollaboratePage /><MobileNavigation innerPage /></>
+  if (isSupportPage) return <><AgeGate /><DailyBanner /><SupportPage /><MobileNavigation innerPage /></>
 
   return (
     <>
       <AgeGate />
+      <DailyBanner />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <main id="main-content">
         <Hero />

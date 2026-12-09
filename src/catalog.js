@@ -2263,13 +2263,6 @@ export const CATALOG_PRODUCTS = [
     "stock": 2
   },
   {
-    "name": "Edegra Tablet- (Sildenafil) 100mgm",
-    "brand": null,
-    "category": "Merchandise",
-    "price": 0.99,
-    "stock": 40
-  },
-  {
     "name": "Foil- Reynolds Foil Wrap",
     "brand": null,
     "category": "Merchandise",
