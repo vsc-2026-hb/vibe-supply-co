@@ -72,8 +72,8 @@ export default function AgeGate() {
             <h2 id="age-gate-title" className="age-gate__title">December specials</h2>
             <p className="age-gate__text">In store now at Vibe Supply, Punta Gorda.</p>
             <div className="age-gate__deals">
-              <article className="age-gate__deal">
-                <img src="/assets/VibeVapes.png" alt="Vape wall at Vibe Supply" loading="lazy" />
+              <article className="age-gate__deal age-gate__deal--poster">
+                <img src="/assets/beri-cliq-alaskan-mint.jpg" alt="Beri Cliq Alaskan Mint refillable pod" loading="lazy" />
                 <h3>Beri Cliq</h3>
                 <p>Mix and match any 5 for $55. A battery counts as one of the 5.</p>
               </article>

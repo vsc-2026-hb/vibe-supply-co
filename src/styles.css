@@ -3499,6 +3499,13 @@ body:has(.daily-banner) .store-status-tab {
   object-fit: cover;
 }
 
+/* Beri Cliq poster is a tall portrait ad: show the whole poster, don't crop it.
+   Black bars on the sides blend with the poster's dark background. */
+.age-gate__deal--poster img {
+  object-fit: contain;
+  background: #000;
+}
+
 .age-gate__deal h3 {
   font-family: var(--font-display);
   font-size: 1.6rem;
