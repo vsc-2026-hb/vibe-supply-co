@@ -1130,6 +1130,15 @@ body:has(.daily-banner) .store-status-tab {
   line-height: 1;
 }
 
+/* Phones: the fixed status tab floats over the top-right corner of the
+   full-width catalog search box once scrolled. The store status is still
+   shown inline in the hero, so hide the floating tab here. Desktop keeps it. */
+@media (max-width: 560px) {
+  .store-status-tab {
+    display: none;
+  }
+}
+
 .footer-signup {
   padding: 2rem var(--gutter);
   color: var(--navy);
@@ -3674,5 +3683,17 @@ body:has(.daily-banner) .store-status-tab {
 @media (max-width: 560px) {
   .catalog__controls {
     flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  /* In a column the field's 16rem flex-basis became a 16rem minimum
+     height, which left big empty gaps between the search box, the
+     Category dropdown, and the count line. Basis auto = content height. */
+  .catalog__field {
+    flex: 1 1 auto;
+  }
+
+  .catalog__count {
+    margin-top: 0.75rem;
   }
 }
