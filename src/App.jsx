@@ -5,6 +5,7 @@ import ShopUpdates, { CalendarBanner, DailyBanner, OctoberMerchOffer } from './S
 import { STORE_HOURS, getStoreStatus } from './storeHours'
 import { MAPS_URL, STORE } from './storeLocation'
 import HempPages from './HempPages'
+import AgeGate from './AgeGate'
 import { findHempProduct } from './hempProducts'
 
 const tumblers = [
@@ -832,11 +833,12 @@ export default function App() {
     </>
   )
   if (isCoaPage) return <><CoaPage product={coaProduct} /><MobileNavigation innerPage /></>
-  if (isCollaboratePage) return <><CollaboratePage /><MobileNavigation innerPage /></>
-  if (isSupportPage) return <><SupportPage /><MobileNavigation innerPage /></>
+  if (isCollaboratePage) return <><AgeGate /><CollaboratePage /><MobileNavigation innerPage /></>
+  if (isSupportPage) return <><AgeGate /><SupportPage /><MobileNavigation innerPage /></>
 
   return (
     <>
+      <AgeGate />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <main id="main-content">
         <Hero />
