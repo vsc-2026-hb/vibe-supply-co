@@ -6,6 +6,7 @@ import { STORE_HOURS, getStoreStatus } from './storeHours'
 import { MAPS_URL, STORE } from './storeLocation'
 import HempPages from './HempPages'
 import AgeGate from './AgeGate'
+import Catalog from './Catalog'
 import { findHempProduct } from './hempProducts'
 
 const tumblers = [
@@ -121,6 +122,7 @@ function Header({ innerPage = false }) {
       <nav id="site-nav" className={`site-nav ${open ? 'site-nav--open' : ''}`} aria-label="Main navigation">
         <a href={innerPage ? '/#shop' : '#shop'} onClick={closeMenu}>The Shop</a>
         <a href={innerPage ? '/#in-store' : '#in-store'} onClick={closeMenu}>What&apos;s In Store</a>
+        <a href={innerPage ? '/#catalog' : '#catalog'} onClick={closeMenu}>Catalog</a>
         <a href={innerPage ? '/#little-finds' : '#little-finds'} onClick={closeMenu}>Little Finds</a>
         <a href={innerPage ? '/#visit' : '#visit'} onClick={closeMenu}>Visit</a>
         <a href="/collaborate" onClick={closeMenu}>Collaborate</a>
@@ -463,6 +465,7 @@ function Footer({ innerPage = false }) {
           <nav aria-label="Footer navigation">
             <a href={innerPage ? '/#shop' : '#shop'}>The Shop</a>
             <a href={innerPage ? '/#in-store' : '#in-store'}>What&apos;s In Store</a>
+            <a href={innerPage ? '/#catalog' : '#catalog'}>Catalog</a>
             <a href={innerPage ? '/#visit' : '#visit'}>Visit</a>
             <a href="/collaborate">Collaborate</a>
             <a href="/support">Support</a>
@@ -845,6 +848,7 @@ export default function App() {
         <ShopUpdates />
         <Story />
         <ProductRail />
+        <Catalog />
         <Tumblers />
         <CollaborationTeaser />
         <Visit />
