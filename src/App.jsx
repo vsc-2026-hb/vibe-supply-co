@@ -20,7 +20,6 @@ const products = [
   { name: 'Vape', detail: 'Devices, e-liquids & more', position: '0%' },
   { name: 'Smoke', detail: 'Glass, papers & essentials', position: '33.333%' },
   { name: 'Accessories', detail: 'Tools, cases & cleanup', position: '66.666%' },
-  { name: 'Everyday', detail: 'Cold drinks & quick grabs', position: '100%' },
 ]
 
 function ArrowIcon({ direction = 'right' }) {
