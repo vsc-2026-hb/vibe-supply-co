@@ -3,10 +3,16 @@
 # Rules run top to bottom, first match wins.
 # /hemp on its own bounces home. The hemp/COA pages were removed Dec 12, 2026;
 # old QR addresses serve the app, which renders the homepage for them.
+# Note: a Cloudflare dashboard rule sends clean paths without a trailing
+# slash back to the homepage, so site links use trailing-slash addresses.
 /hemp / 302
 /support /index.html 200
+/support/ /index.html 200
 /collaborate /index.html 200
+/collaborate/ /index.html 200
 /letter /index.html 200
+/letter/ /index.html 200
 /congress /index.html 200
+/congress/ /index.html 200
 /coa/* /index.html 200
 /hemp/* /index.html 200
