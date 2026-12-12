@@ -122,6 +122,7 @@ function Header({ innerPage = false }) {
         <a href={innerPage ? '/#shop' : '#shop'} onClick={closeMenu}>The Shop</a>
         <a href={innerPage ? '/#in-store' : '#in-store'} onClick={closeMenu}>What&apos;s In Store</a>
         <a href={innerPage ? '/#catalog' : '#catalog'} onClick={closeMenu}>Catalog</a>
+        <a href="/letter" onClick={closeMenu}>The Letter</a>
         <a href={innerPage ? '/#little-finds' : '#little-finds'} onClick={closeMenu}>Little Finds</a>
         <a href={innerPage ? '/#visit' : '#visit'} onClick={closeMenu}>Visit</a>
         <a href="/collaborate" onClick={closeMenu}>Collaborate</a>
@@ -196,8 +197,7 @@ function HeroStoreDetails() {
 
 function Hero() {
   return (
-    <section className="hero" id="top">
-      <Header />
+    <section className="hero">
       <CalendarBanner />
       <StoreStatus />
       <div className="hero__grid">
@@ -693,6 +693,206 @@ function CoaPage({ product }) {
   )
 }
 
+const LETTER_PARAGRAPHS = [
+  'Washington changed the rules, so some products are coming off our shelves and off this website. The products did not change. The law did.',
+  'Section 781 of Public Law 119-37 was signed on November 12, 2025, tucked into a government funding bill. Most of it took effect December 11, 2026. It rewrites what counts as hemp. Hemp is now capped at 0.3 percent total THC, counting THCA. Finished products are capped at 0.4 milligrams of total THC per container, not per serving. Cannabinoids made outside the plant, like delta-8, are out.',
+  'Nobody voted on a hemp bill. There were no real hearings with the farmers who grew it, the veterans who use it, or the small shops like ours that sold it legal for years. It rode in on a funding bill.',
+  'They did not think it through. 0.4 milligrams per container is so low it bans products that do not get anybody high, including full spectrum CBD. That is not a safety standard. That is a ban.',
+  'These products helped people. Folks slept through the night. Folks got through a workday with bad backs and bad knees. Veterans and old folks reached for a gummy instead of a pill bottle. Farmers grew a legal crop. Small businesses paid rent, paid taxes, and employed people.',
+  'We are following the law. The products that fall under the cap are off this site. We are not ashamed of them and we are not hiding. We are complying while we fight to fix it.',
+  'Here is what Washington should do now. Repeal the cap and pass a real hemp bill, with hearings this time. Regulate it like adults. 21 and over. Testing. Honest labels. Child resistant packaging. Sensible limits set by people who understand the plant. Florida already does this with permits, age checks, testing, and labeling. Let the states run it, or set a federal standard that makes sense.',
+  'If you want these products back, tell your congressman the cap is wrong. Until then, ask us what is still legal. We will point you straight.',
+]
+
+function LetterContent() {
+  return (
+    <div className="letter-content">
+      <p className="letter-eyebrow">A letter from Mr. Hillbilly · December 2026</p>
+      <h2 className="letter-headline">Washington changed the rules.</h2>
+      {LETTER_PARAGRAPHS.map((paragraph) => (
+        <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+      ))}
+      <p className="letter-signature">
+        Mr. Hillbilly<br />
+        Vibe Supply Co., Punta Gorda, Florida
+      </p>
+      <a className="button button--coral" href="/congress">
+        Find your congressman <ArrowIcon />
+      </a>
+    </div>
+  )
+}
+
+function LetterSection() {
+  return (
+    <section className="letter-section" id="letter" aria-label="A letter from Mr. Hillbilly">
+      <LetterContent />
+    </section>
+  )
+}
+
+function LetterPage() {
+  return (
+    <>
+      <a className="skip-link" href="#letter-content">Skip to the letter</a>
+      <main id="letter-content">
+        <section className="letter-page" id="top">
+          <Header innerPage />
+          <LetterContent />
+        </section>
+      </main>
+      <Footer innerPage />
+    </>
+  )
+}
+
+const CONSTITUENT_LETTER = `I am writing about Section 781 of Public Law 119-37, the hemp provision that took effect December 11, 2026. It caps finished hemp products at 0.4 milligrams of total THC per container. That is so low it bans products that do not get anybody high, including full spectrum CBD.
+
+These products helped people in our state. Folks slept through the night. Folks got through a workday with bad backs and bad knees. Veterans and old folks reached for a gummy instead of a pill bottle. Farmers grew a legal crop and small businesses paid rent, paid taxes, and employed people.
+
+This was tucked into a funding bill with no real hearings. Nobody sat down with the farmers, the veterans, or the small shops that sold these products legal for years.
+
+Please repeal the cap and pass a real hemp bill, with hearings this time. Regulate it like adults: 21 and over, testing, honest labels, child resistant packaging, and sensible limits. Our state already regulates hemp. Let the states run it, or set a federal standard that makes sense.
+
+Thank you for your time.`
+
+function CongressMember({ member, role }) {
+  return (
+    <article className="congress-member">
+      <h4>{member.name}</h4>
+      <p className="congress-member__role">
+        {role} · {member.party}
+      </p>
+      <p className="congress-member__links">
+        <a href={`tel:+1${member.phone.replace(/[^0-9]/g, '')}`}>{member.phone}</a>
+        <a href={member.website} target="_blank" rel="noreferrer">Website</a>
+        <a href={member.contactForm} target="_blank" rel="noreferrer">Write to them</a>
+      </p>
+    </article>
+  )
+}
+
+function CongressPage() {
+  const [data, setData] = useState(null)
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    fetch('/congress-data.json')
+      .then((response) => response.json())
+      .then((json) => {
+        if (!cancelled) setData(json)
+      })
+      .catch(() => {
+        if (!cancelled) setData({ states: [] })
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const copyLetter = async () => {
+    try {
+      await window.navigator.clipboard.writeText(CONSTITUENT_LETTER)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 3000)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  return (
+    <>
+      <a className="skip-link" href="#congress-content">Skip to the directory</a>
+      <main id="congress-content">
+        <section className="congress-page" id="top">
+          <Header innerPage />
+          <div className="congress-intro">
+            <div className="short-rule" />
+            <h1>Find your congressman.</h1>
+            <p>
+              These are the states without legal recreational marijuana, where hemp products were the
+              legal alternative and the new federal cap hits hardest. Find your state, find your
+              district, and call or write. Congress publishes no direct email addresses, so writing
+              means the contact form on each member&apos;s official site.
+            </p>
+            <p>
+              Copy the letter below, open your congressman&apos;s contact form, paste it in, add your
+              own information, and hit send.
+            </p>
+          </div>
+          <section className="congress-letter" aria-labelledby="congress-letter-title">
+            <h2 id="congress-letter-title">The letter to send</h2>
+            {CONSTITUENT_LETTER.split('\n\n').map((paragraph) => (
+              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+            ))}
+            <button className="button button--coral" type="button" onClick={copyLetter}>
+              {copied ? 'Copied' : 'Copy the letter'}
+            </button>
+          </section>
+          {!data && <p className="congress-loading">Loading the directory…</p>}
+          {data && data.states.length > 0 && (
+            <>
+              <nav className="congress-states-nav" aria-label="States">
+                {data.states.map((state) => (
+                  <a key={state.stateCode} href={`#state-${state.stateCode}`}>{state.state}</a>
+                ))}
+              </nav>
+              {data.states.map((state) => (
+                <section
+                  className="congress-state"
+                  id={`state-${state.stateCode}`}
+                  key={state.stateCode}
+                  aria-labelledby={`state-${state.stateCode}-title`}
+                >
+                  <h2 id={`state-${state.stateCode}-title`}>
+                    {state.state} <span>{state.medicalStatus}</span>
+                  </h2>
+                  <h3>U.S. Senators</h3>
+                  <div className="congress-members">
+                    {state.senators.map((member) => (
+                      <CongressMember key={member.name} member={member} role="U.S. Senator" />
+                    ))}
+                  </div>
+                  <h3>U.S. Representatives</h3>
+                  <div className="congress-members">
+                    {state.representatives.map((member) => (
+                      <CongressMember
+                        key={`${member.district}-${member.name}`}
+                        member={member}
+                        role={member.district === 0 ? 'At-large district' : `District ${member.district}`}
+                      />
+                    ))}
+                    {(state.vacantDistricts ?? []).map((district) => (
+                      <article className="congress-member" key={`vacant-${district}`}>
+                        <h4>District {district}</h4>
+                        <p className="congress-member__role">Seat currently vacant</p>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              ))}
+              <p className="congress-note">
+                Directory current as of December 12, 2026, for the 119th Congress. A new Congress
+                takes office January 3, 2027, and this page will be updated then.
+              </p>
+            </>
+          )}
+          {data && data.states.length === 0 && (
+            <p className="congress-loading">
+              The directory could not load. You can find your representative at{' '}
+              <a href="https://www.house.gov/representatives/find-your-representative" target="_blank" rel="noreferrer">
+                house.gov
+              </a>.
+            </p>
+          )}
+        </section>
+      </main>
+      <Footer innerPage />
+    </>
+  )
+}
+
 function SupportPage() {
   return (
     <>
@@ -760,6 +960,8 @@ export default function App() {
   const isCoaPage = Boolean(coaProduct)
   const isSupportPage = currentPath === '/support'
   const isCollaboratePage = currentPath === '/collaborate'
+  const isLetterPage = currentPath === '/letter'
+  const isCongressPage = currentPath === '/congress'
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -784,6 +986,10 @@ export default function App() {
       ? 'Food Truck & Pop-Up Collaborations | Vibe Smoke & Supply Co'
       : isSupportPage
         ? 'Support | Vibe Smoke & Supply Co'
+      : isLetterPage
+        ? 'A Letter from Mr. Hillbilly | Vibe Smoke & Supply Co'
+      : isCongressPage
+        ? 'Find Your Congressman | Vibe Smoke & Supply Co'
         : 'Vibe Smoke & Supply Co | Punta Gorda, FL'
     const pageDescription = isHempDetailPage
         ? `Read ${hempProduct.fullName} product information${hempProduct.label ? ', label warnings,' : ''} and the supplied laboratory report (${hempProduct.reportLabel}).`
@@ -793,6 +999,10 @@ export default function App() {
       ? 'Food trucks, makers, artists, and pop-up shops can request to collaborate at Vibe Smoke & Supply Co events in Punta Gorda, Florida.'
       : isSupportPage
         ? 'Contact Vibe Smoke & Supply Co support by email or phone, or visit us at 5260 Duncan Rd, Unit 3, Punta Gorda, FL 33982.'
+      : isLetterPage
+        ? 'A letter from Mr. Hillbilly on the federal hemp cap that took effect December 11, 2026, why products are coming off the shelves, and what Washington should do now.'
+      : isCongressPage
+        ? 'Find your U.S. Senators and Representative in the states without legal recreational marijuana, with phone numbers, websites, and contact forms, plus a ready-to-send letter on the federal hemp cap.'
         : 'Vibe Smoke & Supply Co is a veteran-owned smoke, vape, and supply shop at 5260 Duncan Rd, Unit 3, Punta Gorda, Florida. Now open seven days a week. Adults 21+ only.'
     const pageUrl = isHempDetailPage
       ? `https://www.vibesupplyco.org/hemp/${hempProduct.slug}`
@@ -802,6 +1012,10 @@ export default function App() {
       ? 'https://www.vibesupplyco.org/collaborate'
       : isSupportPage
         ? 'https://www.vibesupplyco.org/support'
+      : isLetterPage
+        ? 'https://www.vibesupplyco.org/letter'
+      : isCongressPage
+        ? 'https://www.vibesupplyco.org/congress'
         : 'https://www.vibesupplyco.org/'
 
     document.title = pageTitle
@@ -820,7 +1034,7 @@ export default function App() {
       document.head.appendChild(robotsMeta)
     }
     robotsMeta?.setAttribute('content', isUnlisted ? 'noindex, nofollow' : 'index, follow')
-  }, [isHempDetailPage, isCoaPage, isCollaboratePage, isSupportPage, hempProduct, coaProduct])
+  }, [isHempDetailPage, isCoaPage, isCollaboratePage, isSupportPage, isLetterPage, isCongressPage, hempProduct, coaProduct])
 
   if (isHempDetailPage) return (
     <>
@@ -836,6 +1050,8 @@ export default function App() {
   if (isCoaPage) return <><CoaPage product={coaProduct} /><MobileNavigation innerPage /></>
   if (isCollaboratePage) return <><AgeGate /><DailyBanner /><CollaboratePage /><MobileNavigation innerPage /></>
   if (isSupportPage) return <><AgeGate /><DailyBanner /><SupportPage /><MobileNavigation innerPage /></>
+  if (isLetterPage) return <><AgeGate /><DailyBanner /><LetterPage /><MobileNavigation innerPage /></>
+  if (isCongressPage) return <><AgeGate /><DailyBanner /><CongressPage /><MobileNavigation innerPage /></>
 
   return (
     <>
@@ -843,6 +1059,10 @@ export default function App() {
       <DailyBanner />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <main id="main-content">
+        <div className="letter-top" id="top">
+          <Header />
+          <LetterSection />
+        </div>
         <Hero />
         <ShopUpdates />
         <Story />

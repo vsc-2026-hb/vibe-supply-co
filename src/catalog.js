@@ -1,6 +1,9 @@
 // Vibe Supply product catalog.
 // Generated from the Dec 6, 2026 Epos stock export
 // (Vibe Supply - Inventory and Order List - Dec 6 2026.xlsx).
+// Dec 12, 2026: all THC, CBD, hemp, and delta listings removed at the
+// owner's direction after the federal hemp cap took effect Dec 11, 2026
+// (Public Law 119-37 Section 781). Mushroom products remain listed.
 // Only name, brand, category, sale price, and on-hand count are
 // included. Nothing else from the workbook is in this file.
 // Stock is as of Dec 6, 2026, not live.
@@ -20,15 +23,12 @@ export const CATALOG_CATEGORIES = [
   "Beri Crush",
   "Blazzin Tools",
   "Bowl Replacements",
-  "CBD",
   "COASTAL CLOUDS JUICE- 6MG/60ML",
   "Cheech Glass",
   "Cigar",
   "Cigars",
   "Coastal Cloud Juice 3mg/60ml",
-  "Coastal Clouds Gummies",
   "Coastal Clouds- 100ml 6mg (vape juice)",
-  "Coastal Clouds-Delta-8-THC",
   "ENGRAVING",
   "EVO Dominion Vapes",
   "Electronics",
@@ -43,7 +43,6 @@ export const CATALOG_CATEGORIES = [
   "IOPurdy",
   "JOB",
   "Juicy J",
-  "Kind",
   "Lighters & Fuel",
   "MONSTER PB&J",
   "MTRX",
@@ -56,7 +55,6 @@ export const CATALOG_CATEGORIES = [
   "Papers & Cones",
   "Petit Block Sets",
   "Pipes",
-  "Premium-(Halle Berry)",
   "Pulsar Glass",
   "RAZ",
   "Shrumfuzed Gummies",
@@ -68,7 +66,6 @@ export const CATALOG_CATEGORIES = [
   "Tools/Trays",
   "Tootsie Cones",
   "Toys",
-  "Tre House Gummies",
   "Tuck-It nicotine pouches",
   "Tuck-it Roll",
   "Vapes",
@@ -1031,90 +1028,6 @@ export const CATALOG_PRODUCTS = [
     "stock": 12
   },
   {
-    "name": "CBD 1500MG BLUE RHINO",
-    "brand": "AGFN CBD",
-    "category": "CBD",
-    "price": 28.0,
-    "stock": 1
-  },
-  {
-    "name": "CBD 1500MG BLUEBERRY BLAST",
-    "brand": "AGFN CBD",
-    "category": "CBD",
-    "price": 32.0,
-    "stock": 1
-  },
-  {
-    "name": "CBD 1500MG GORILLA GRAPE",
-    "brand": "AGFN CBD",
-    "category": "CBD",
-    "price": 28.0,
-    "stock": 1
-  },
-  {
-    "name": "CBD 1500MG MANGO TANGO",
-    "brand": "AGFN CBD",
-    "category": "CBD",
-    "price": 28.0,
-    "stock": 1
-  },
-  {
-    "name": "CBD 1500MG RASPBERRY BREATH",
-    "brand": "AGFN CBD",
-    "category": "CBD",
-    "price": 32.0,
-    "stock": 1
-  },
-  {
-    "name": "CBD 1500MG SNOZZBERRY",
-    "brand": "AGFN CBD",
-    "category": "CBD",
-    "price": 28.0,
-    "stock": 1
-  },
-  {
-    "name": "CBD 1500MG STRAWBERRY GLUE",
-    "brand": "AGFN CBD",
-    "category": "CBD",
-    "price": 28.0,
-    "stock": 1
-  },
-  {
-    "name": "CBD 1500MG WATERMELONN ZKITTLES",
-    "brand": "AGFN CBD",
-    "category": "CBD",
-    "price": 32.0,
-    "stock": 1
-  },
-  {
-    "name": "D9 27MG PINEAPPLE OG",
-    "brand": "AGFN CBD",
-    "category": "CBD",
-    "price": 68.99,
-    "stock": 1
-  },
-  {
-    "name": "D9 810MG BIG APPLE",
-    "brand": "AGFN CBD",
-    "category": "CBD",
-    "price": 39.99,
-    "stock": 1
-  },
-  {
-    "name": "D9 810MG BLUE MAGOO",
-    "brand": "AGFN CBD",
-    "category": "CBD",
-    "price": 39.99,
-    "stock": 1
-  },
-  {
-    "name": "G6 30CT SEQUIOA STRAWBERRY",
-    "brand": "AGFN CBD",
-    "category": "CBD",
-    "price": null,
-    "stock": 0
-  },
-  {
     "name": "Cheech Glass-Clean Hitz Constant Circulation Glass Waterpipe",
     "brand": "Cheech Glass",
     "category": "Cheech Glass",
@@ -1204,55 +1117,6 @@ export const CATALOG_PRODUCTS = [
     "category": "Coastal Cloud Juice 3mg/60ml",
     "price": 11.99,
     "stock": 1
-  },
-  {
-    "name": "Coastal Clouds Gummies (Cherry Pineapple)",
-    "brand": "Coastal Clouds",
-    "category": "Coastal Clouds Gummies",
-    "price": 22.5,
-    "stock": 5
-  },
-  {
-    "name": "Coastal Clouds Gummies (Fruit Punch)",
-    "brand": "Coastal Clouds",
-    "category": "Coastal Clouds Gummies",
-    "price": 22.5,
-    "stock": 4
-  },
-  {
-    "name": "Coastal Clouds Gummies (Pacific Punch)",
-    "brand": "Coastal Clouds",
-    "category": "Coastal Clouds Gummies",
-    "price": 22.5,
-    "stock": 5
-  },
-  {
-    "name": "Coastal Clouds Gummies (Red White & Berry)",
-    "brand": "Coastal Clouds",
-    "category": "Coastal Clouds Gummies",
-    "price": 22.5,
-    "stock": 4
-  },
-  {
-    "name": "Coastal Clouds Gummies (Sour Watermelon)",
-    "brand": "Coastal Clouds",
-    "category": "Coastal Clouds Gummies",
-    "price": 22.5,
-    "stock": 4
-  },
-  {
-    "name": "Coastal Clouds Gummies (Strawberry Lemonade)",
-    "brand": "Coastal Clouds",
-    "category": "Coastal Clouds Gummies",
-    "price": 22.5,
-    "stock": 1
-  },
-  {
-    "name": "Coastal Clouds Gummies (Sweet Peach)",
-    "brand": "Coastal Clouds",
-    "category": "Coastal Clouds Gummies",
-    "price": 22.5,
-    "stock": 6
   },
   {
     "name": "Coastal Clouds E-Juice 60ml/6mg- Apple Watermelon",
@@ -1421,27 +1285,6 @@ export const CATALOG_PRODUCTS = [
     "category": "Coastal Clouds- 100ml 6mg (vape juice)",
     "price": null,
     "stock": 0
-  },
-  {
-    "name": "Double Blue Bubble-Coastal Clouds Delta-8-THC Vape",
-    "brand": "Coastal Clouds",
-    "category": "Coastal Clouds-Delta-8-THC",
-    "price": 28.99,
-    "stock": 2
-  },
-  {
-    "name": "Mango Jack (Sativa) Coastal Clouds Delta-8-THC Vape",
-    "brand": "Coastal Clouds",
-    "category": "Coastal Clouds-Delta-8-THC",
-    "price": 28.99,
-    "stock": 2
-  },
-  {
-    "name": "Sour Tangier Haze-Coastal Clouds Delta-8-THC Vape",
-    "brand": "Coastal Clouds",
-    "category": "Coastal Clouds-Delta-8-THC",
-    "price": 28.99,
-    "stock": 3
   },
   {
     "name": "Adapters pack of 8",
@@ -1829,13 +1672,6 @@ export const CATALOG_PRODUCTS = [
     "stock": 1
   },
   {
-    "name": "JELLY THCP 75G ASSORTED",
-    "brand": "JELLY HIGHLY THCP",
-    "category": "Gummies",
-    "price": 12.99,
-    "stock": 30
-  },
-  {
     "name": "Zoomers Magic Mushroom",
     "brand": null,
     "category": "Gummies",
@@ -2043,69 +1879,6 @@ export const CATALOG_PRODUCTS = [
     "brand": null,
     "category": "Juicy J",
     "price": 120.0,
-    "stock": 1
-  },
-  {
-    "name": "Kind- Girl Scout Cookies-(hybrid) (2 g THCA live resin)",
-    "brand": "Kind",
-    "category": "Kind",
-    "price": 32.99,
-    "stock": 5
-  },
-  {
-    "name": "Kind- Granddaddy Purple-(indica) (2 g THCA live resin)",
-    "brand": "Kind",
-    "category": "Kind",
-    "price": 32.99,
-    "stock": 4
-  },
-  {
-    "name": "Kind- of Kush-(indica) (2 g THCA live resin)",
-    "brand": "Kind",
-    "category": "Kind",
-    "price": 32.99,
-    "stock": 4
-  },
-  {
-    "name": "Kind- Strawberry Gelato-(hybrid) (2 g THCA live resin)",
-    "brand": "Kind",
-    "category": "Kind",
-    "price": 32.99,
-    "stock": 10
-  },
-  {
-    "name": "Kind-Blue Dream-(sativa)-(2 g THCA live resin)",
-    "brand": "Kind",
-    "category": "Kind",
-    "price": 32.99,
-    "stock": 3
-  },
-  {
-    "name": "Kind-Gorilla Glue-(hybrid) (2 g THCA live resin)",
-    "brand": "Kind",
-    "category": "Kind",
-    "price": 32.99,
-    "stock": 2
-  },
-  {
-    "name": "Kind-King Louie-(indica)-(2 g THCA live resin)",
-    "brand": "Kind",
-    "category": "Kind",
-    "price": 32.99,
-    "stock": 4
-  },
-  {
-    "name": "Kind-Lemon Cherry Gelato-(hybrid) (2 g THCA live resin)",
-    "brand": "Kind",
-    "category": "Kind",
-    "price": 32.99,
-    "stock": 5
-  },
-  {
-    "name": "Kind-Pineapple Express-(stativa) (2 g THCA live resin)",
-    "brand": "Kind",
-    "category": "Kind",
-    "price": 32.99,
     "stock": 1
   },
   {
@@ -2893,13 +2666,6 @@ export const CATALOG_PRODUCTS = [
     "stock": 2
   },
   {
-    "name": "Halle Berry-(7 g) 1/4",
-    "brand": null,
-    "category": "Premium-(Halle Berry)",
-    "price": null,
-    "stock": 0
-  },
-  {
     "name": "8 Ball Pulsar Glass Water Pipe",
     "brand": null,
     "category": "Pulsar Glass",
@@ -3563,55 +3329,6 @@ export const CATALOG_PRODUCTS = [
     "category": "Toys",
     "price": 49.99,
     "stock": 1
-  },
-  {
-    "name": "The House-Sour Tropical Gummies",
-    "brand": "TRE House",
-    "category": "Tre House Gummies",
-    "price": 22.5,
-    "stock": 10
-  },
-  {
-    "name": "Tre House-Juicy Mango Gummies",
-    "brand": "TRE House",
-    "category": "Tre House Gummies",
-    "price": 22.5,
-    "stock": 18
-  },
-  {
-    "name": "Tre House-Sour Apple",
-    "brand": "TRE House",
-    "category": "Tre House Gummies",
-    "price": 22.5,
-    "stock": 9
-  },
-  {
-    "name": "Tre House-Sour Cherry Gummies",
-    "brand": "TRE House",
-    "category": "Tre House Gummies",
-    "price": 22.5,
-    "stock": 7
-  },
-  {
-    "name": "Tre House-Sour Grape Gummies",
-    "brand": "TRE House",
-    "category": "Tre House Gummies",
-    "price": 22.5,
-    "stock": 9
-  },
-  {
-    "name": "Tre House-Strawberry Dream Gummies",
-    "brand": "TRE House",
-    "category": "Tre House Gummies",
-    "price": 22.5,
-    "stock": 3
-  },
-  {
-    "name": "Tre House-Watermelon Wonder Gummies",
-    "brand": "TRE House",
-    "category": "Tre House Gummies",
-    "price": 22.5,
-    "stock": 5
   },
   {
     "name": "Tuck-It (Lemon) pouches",

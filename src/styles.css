@@ -3709,3 +3709,230 @@ body:has(.daily-banner) .store-status-tab {
     margin-top: 0.75rem;
   }
 }
+
+/* Letter from Mr. Hillbilly + congress directory (added Dec 12, 2026) */
+
+.letter-top {
+  padding: 0 var(--gutter) clamp(3rem, 6vw, 5rem);
+  background: var(--sky);
+}
+
+.letter-section {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.letter-page,
+.congress-page {
+  min-height: 100vh;
+  padding: 0 var(--gutter) clamp(4rem, 8vw, 7rem);
+  color: var(--navy);
+  background: var(--sky);
+  border-bottom: 12px solid var(--aqua);
+}
+
+.letter-page .letter-content {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.letter-content {
+  max-width: 58rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4rem);
+  border: 5px solid var(--navy);
+  border-radius: 1.35rem;
+  background: var(--navy);
+  color: var(--paper);
+  box-shadow: 12px 12px 0 var(--orange);
+}
+
+.letter-eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--aqua);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.letter-headline {
+  margin: 0 0 1.75rem;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.letter-content p {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.letter-signature {
+  margin-top: 2rem;
+  font-weight: 700;
+}
+
+.letter-content .button {
+  margin-top: 1rem;
+}
+
+.congress-intro {
+  max-width: 58rem;
+  margin: clamp(2rem, 5vw, 4rem) auto 0;
+}
+
+.congress-intro h1 {
+  margin: 1rem 0 1.5rem;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 7vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.congress-intro p {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.congress-letter {
+  max-width: 58rem;
+  margin: clamp(2rem, 5vw, 3.5rem) auto 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 5px solid var(--aqua);
+  border-radius: 1.35rem;
+  background: var(--paper);
+  box-shadow: 12px 12px 0 var(--orange);
+}
+
+.congress-letter h2 {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.congress-letter p {
+  margin: 0 0 1.1rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.congress-letter .button {
+  margin-top: 0.75rem;
+  cursor: pointer;
+}
+
+.congress-loading {
+  max-width: 58rem;
+  margin: 3rem auto 0;
+  font-size: 1.1rem;
+}
+
+.congress-states-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  max-width: 72rem;
+  margin: clamp(2rem, 5vw, 3.5rem) auto 0;
+}
+
+.congress-states-nav a {
+  padding: 0.45rem 0.9rem;
+  border: 3px solid var(--navy);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.congress-states-nav a:hover,
+.congress-states-nav a:focus-visible {
+  background: var(--yellow);
+}
+
+.congress-state {
+  max-width: 72rem;
+  margin: clamp(2.5rem, 6vw, 4rem) auto 0;
+  scroll-margin-top: 2rem;
+}
+
+.congress-state h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.congress-state h2 span {
+  color: var(--coral);
+  font-size: 0.45em;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+
+.congress-state h3 {
+  margin: 1.75rem 0 1rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.congress-members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.congress-member {
+  padding: 1.1rem 1.25rem;
+  border: 4px solid var(--navy);
+  border-radius: 1rem;
+  background: var(--paper);
+}
+
+.congress-member h4 {
+  margin: 0 0 0.3rem;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.congress-member__role {
+  margin: 0 0 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.congress-member__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0;
+}
+
+.congress-member__links a {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.congress-note {
+  max-width: 72rem;
+  margin: 3.5rem auto 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
