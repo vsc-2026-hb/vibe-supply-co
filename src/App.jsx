@@ -122,11 +122,11 @@ function Header({ innerPage = false }) {
         <a href={innerPage ? '/#shop' : '#shop'} onClick={closeMenu}>The Shop</a>
         <a href={innerPage ? '/#in-store' : '#in-store'} onClick={closeMenu}>What&apos;s In Store</a>
         <a href={innerPage ? '/#catalog' : '#catalog'} onClick={closeMenu}>Catalog</a>
-        <a href="/letter" onClick={closeMenu}>The Letter</a>
+        <a href="/letter/" onClick={closeMenu}>The Letter</a>
         <a href={innerPage ? '/#little-finds' : '#little-finds'} onClick={closeMenu}>Little Finds</a>
         <a href={innerPage ? '/#visit' : '#visit'} onClick={closeMenu}>Visit</a>
-        <a href="/collaborate" onClick={closeMenu}>Collaborate</a>
-        <a href="/support" onClick={closeMenu}>Support</a>
+        <a href="/collaborate/" onClick={closeMenu}>Collaborate</a>
+        <a href="/support/" onClick={closeMenu}>Support</a>
       </nav>
       <a className="now-open-link" href={innerPage ? '/#visit' : '#visit'}>Now Open</a>
     </header>
@@ -327,7 +327,7 @@ function CollaborationTeaser() {
       <div className="home-collab__copy reveal">
         <h2 id="home-collab-title">Bring your business. Meet the neighborhood.</h2>
         <p>Run a food truck or pop-up shop? We&apos;re teaming up with local vendors for Vibe events in Punta Gorda.</p>
-        <a className="home-collab__cta" href="/collaborate">
+        <a className="home-collab__cta" href="/collaborate/">
           Collaborate with us <ArrowIcon />
         </a>
         <p className="home-collab__types">Food trucks · Makers · Pop-up shops</p>
@@ -465,8 +465,8 @@ function Footer({ innerPage = false }) {
             <a href={innerPage ? '/#in-store' : '#in-store'}>What&apos;s In Store</a>
             <a href={innerPage ? '/#catalog' : '#catalog'}>Catalog</a>
             <a href={innerPage ? '/#visit' : '#visit'}>Visit</a>
-            <a href="/collaborate">Collaborate</a>
-            <a href="/support">Support</a>
+            <a href="/collaborate/">Collaborate</a>
+            <a href="/support/">Support</a>
           </nav>
           <address className="footer__nap">
             <a className="footer__location" href={MAPS_URL} target="_blank" rel="noreferrer">
@@ -716,7 +716,7 @@ function LetterContent() {
         Mr. Hillbilly<br />
         Vibe Supply Co., Punta Gorda, Florida
       </p>
-      <a className="button button--coral" href="/congress">
+      <a className="button button--coral" href="/congress/">
         Find your congressman <ArrowIcon />
       </a>
     </div>
