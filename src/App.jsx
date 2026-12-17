@@ -701,6 +701,7 @@ const LETTER_PARAGRAPHS = [
   'These products helped people. Folks slept through the night. Folks got through a workday with bad backs and bad knees. Veterans and old folks reached for a gummy instead of a pill bottle. Farmers grew a legal crop. Small businesses paid rent, paid taxes, and employed people.',
   'We are following the law. The products that fall under the cap are off this site. We are not ashamed of them and we are not hiding. We are complying while we fight to fix it.',
   'Here is what Washington should do now. Repeal the cap and pass a real hemp bill, with hearings this time. Regulate it like adults. 21 and over. Testing. Honest labels. Child resistant packaging. Sensible limits set by people who understand the plant. Florida already does this with permits, age checks, testing, and labeling. Let the states run it, or set a federal standard that makes sense.',
+  'I dug into how this got passed and who pushed it. The alcohol companies and the big marijuana companies spent millions lobbying for it. The hemp farmers and small shops did not stand a chance. I put it all on one page so you can read it yourself and decide.',
   'If you want these products back, tell your congressman the cap is wrong. Until then, ask us what is still legal. We will point you straight.',
 ]
 
@@ -718,6 +719,9 @@ function LetterContent() {
       </p>
       <a className="button button--coral" href="/congress/">
         Find your congressman <ArrowIcon />
+      </a>
+      <a className="button" href="/hemp-law/">
+        Read how the hemp ban happened <ArrowIcon />
       </a>
     </div>
   )
