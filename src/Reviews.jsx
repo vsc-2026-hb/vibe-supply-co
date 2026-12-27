@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import './reviews.css'
 
 const reviews = [
@@ -16,6 +17,8 @@ const reviews = [
 ]
 
 export default function Reviews() {
+  const [expanded, setExpanded] = useState(false)
+  const shown = expanded ? reviews : reviews.slice(0, 1)
   return (
     <section className="wat" id="reviews" aria-labelledby="wat-heading">
       <div className="wat-wrap">
@@ -24,7 +27,7 @@ export default function Reviews() {
         <p className="wat-sub">Classy shop. Hillbilly welcome. Neighbors said it best.</p>
         <div className="wat-badge" aria-label="Rated 5.0 out of 5 stars">★★★★★ 5.0</div>
         <div className="wat-grid">
-          {reviews.map((review) => (
+          {shown.map((review) => (
             <article className={review.feature ? 'wat-card wat-feature' : 'wat-card'} key={review.name}>
               <div className="wat-stars" aria-label="5 out of 5 stars">★★★★★</div>
               <p>“{review.text}”</p>
@@ -32,6 +35,7 @@ export default function Reviews() {
             </article>
           ))}
         </div>
+        <button type="button" className="wat-expand" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Show fewer reviews' : 'See all 12 reviews'}</button>
         <div className="wat-foot">
           5260 Duncan Rd, Punta Gorda, FL · 941-286-2750
           <br />
