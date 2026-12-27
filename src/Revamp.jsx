@@ -46,7 +46,7 @@ export function StickyHeader() {
       </a>
       <form className="rv-search" role="search" onSubmit={(e) => { e.preventDefault(); setOpen(false); goSearch(q) }}>
         <label className="rv-sr" htmlFor="rv-search-input">Search all products</label>
-        <input id="rv-search-input" type="search" placeholder="Search 520 products in the shop…" value={q} onChange={(e) => { setQ(e.target.value); setOpen(true) }} onFocus={() => setOpen(true)} />
+        <input id="rv-search-input" type="search" placeholder="Search products in the shop…" value={q} onChange={(e) => { setQ(e.target.value); setOpen(true) }} onFocus={() => setOpen(true)} />
         <button type="submit" aria-label="Search">Search</button>
         {open && results.length > 0 && (
           <ul className="rv-suggest">
