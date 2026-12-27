@@ -69,8 +69,8 @@ export default function AgeGate() {
 
         {step === 'specials' && (
           <>
-            <h2 id="age-gate-title" className="age-gate__title">December specials</h2>
-            <p className="age-gate__text">In store now at Vibe Supply, Punta Gorda.</p>
+            <h2 id="age-gate-title" className="age-gate__title">{SPECIALS_NAME}</h2>
+            <p className="age-gate__text">In store now at Vibe Supply, Punta Gorda.&#32;{SPECIALS_SUB}</p>
             <div className="age-gate__deals">
               <article className="age-gate__deal age-gate__deal--poster">
                 <img src="/assets/beri-cliq-alaskan-mint.jpg" alt="Beri Cliq Alaskan Mint refillable pod" loading="lazy" />
@@ -108,3 +108,5 @@ export default function AgeGate() {
     </div>
   )
 }
+const SPECIALS_NAME = 'Peanut Approved, Bishop Blamed'
+const SPECIALS_SUB = 'Prices as marked in store. Be sure to ask for Hillbilly for his old fashioned barter — a deal can and will be reached.'
