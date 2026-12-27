@@ -115,8 +115,7 @@ export function MobileCallBar() {
   )
 }
 
-
-const DEAL_BANNER = 'Peanut Approved, Bishop Blamed — a deal can and will be reached. Be sure to ask for Hillbilly & his old fashion deals.'
-const TRUST_DEAL = 'Be sure to ask for Hillbilly & his old fashion deals'
+const DEAL_BANNER = "Peanut Approved, Bishop Blamed — a deal can and will be reached. Be sure to ask for Hillbilly — he's got the old fashion deals."
+const TRUST_DEAL = "Be sure to ask for Hillbilly — he's got the old fashion deals."
 
 
