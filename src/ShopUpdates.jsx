@@ -29,6 +29,29 @@ his
 old
 fashioned
 barter.`,
+  `Peanut
+  Approved,
+  Bishop
+  Blamed
+  —
+  a
+  deal
+  can
+  and
+  will
+  be
+  reached.
+  Be
+  sure
+  to
+  ask
+  for
+  Hillbilly
+  for
+  his
+  old
+  fashioned
+  barter.`,
 ]
 
 function useShopClock() {
