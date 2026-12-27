@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { StoreDirections } from './StoreLocatorMap'
-import ShopUpdates, { CalendarBanner, DailyBanner, OctoberMerchOffer } from './ShopUpdates'
+import ShopUpdates, { DailyBanner, OctoberMerchOffer } from './ShopUpdates'
 import { STORE_HOURS, getStoreStatus } from './storeHours'
 import { MAPS_URL, STORE } from './storeLocation'
 import HempPages from './HempPages'
 import AgeGate from './AgeGate'
-import Catalog from './Catalog'
+import Catalog from './Catalog'; import Reviews from './Reviews'
 import { findHempProduct } from './hempProducts'
 
 const tumblers = [
@@ -198,7 +198,7 @@ function HeroStoreDetails() {
 function Hero() {
   return (
     <section className="hero">
-      <CalendarBanner />
+      
       <StoreStatus />
       <div className="hero__grid">
         <div className="hero__copy">
@@ -1071,7 +1071,7 @@ export default function App() {
         <ShopUpdates />
         <Story />
         <ProductRail />
-        <Catalog />
+        <Catalog /><Reviews />
         <Tumblers />
         <CollaborationTeaser />
         <Visit />
