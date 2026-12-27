@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './shop-updates.css'
 
-const CALENDAR_IMAGE = '/products/dumpling-advent-calendar.jpg'
+
 const OCTOBER_OFFER_END = new Date('2026-11-01T00:00:00-04:00').getTime()
 const BANNER_ROTATION_MS = 6000
 
@@ -97,27 +97,6 @@ export function OctoberMerchOffer() {
   )
 }
 
-export function CalendarBanner() {
-  return (
-    <aside className="calendar-banner" aria-labelledby="calendar-banner-title">
-      <img
-        src={CALENDAR_IMAGE}
-        alt="Mystery Dumpling advent calendar with holiday squishy toys"
-        width="1284"
-        height="936"
-        decoding="async"
-      />
-      <div className="calendar-banner__copy">
-        <span className="shop-update-label">Coming soon to Vibe</span>
-        <h2 id="calendar-banner-title">Dumpling advent calendar</h2>
-        <p>24 mystery surprises for your holiday countdown. Arrival date to be announced.</p>
-      </div>
-      <a className="calendar-banner__link" href="#little-finds">
-        Meet the little finds <span aria-hidden="true">↗</span>
-      </a>
-    </aside>
-  )
-}
 
 export default function ShopUpdates() {
   const cards = useRef(null)
