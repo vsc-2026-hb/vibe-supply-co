@@ -24,11 +24,13 @@ to
 ask
 for
 Hillbilly
-for
-his
+—
+he's
+got
+the
 old
-fashioned
-barter.`,
+fashion
+deals.`,
   `Peanut
   Approved,
   Bishop
@@ -47,11 +49,13 @@ barter.`,
   ask
   for
   Hillbilly
-  for
-  his
+  —
+  he's
+  got
+  the
   old
-  fashioned
-  barter.`,
+  fashion
+  deals.`,
 ]
 
 function useShopClock() {
@@ -253,5 +257,5 @@ export default function ShopUpdates() {
     </section>
   )
 }
-const BANNER_TEXT = 'Peanut Approved, Bishop Blamed — a deal can and will be reached. Be sure to ask for Hillbilly for his old fashioned barter.'
-const DEALS_NAME = 'Peanut Approved, Bishop Blamed'
+
+
