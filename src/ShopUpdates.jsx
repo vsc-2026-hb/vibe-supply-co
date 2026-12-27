@@ -6,7 +6,29 @@ const OCTOBER_OFFER_END = new Date('2026-11-01T00:00:00-04:00').getTime()
 const BANNER_ROTATION_MS = 6000
 
 const SPECIALS = [
-BANNER_TEXT,
+`Peanut
+Approved,
+Bishop
+Blamed
+—
+a
+deal
+can
+and
+will
+be
+reached.
+Be
+sure
+to
+ask
+for
+Hillbilly
+for
+his
+old
+fashioned
+barter.`,
 ]
 
 function useShopClock() {
