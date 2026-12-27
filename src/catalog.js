@@ -3022,14 +3022,7 @@ export const CATALOG_PRODUCTS = [
     "price": 12.99,
     "stock": 1
   },
-  {
-    "name": "Mystery Dumpling Advent Calendar",
-    "brand": null,
-    "category": "Squishys",
-    "price": 14.0,
-    "stock": 6
-  },
-  {
+    {
     "name": "Nice Cream Cones Nee Doh",
     "brand": null,
     "category": "Squishys",
