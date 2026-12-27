@@ -6,8 +6,7 @@ const OCTOBER_OFFER_END = new Date('2026-11-01T00:00:00-04:00').getTime()
 const BANNER_ROTATION_MS = 6000
 
 const SPECIALS = [
-  'BERI CLIQ • MIX AND MATCH ANY 5 FOR $55 — BATTERY COUNTS AS ONE OF THE 5',
-  'BUY 2 GET 1 HALF OFF • ALL VAPES EXCEPT $5 VAPES',
+BANNER_TEXT,
 ]
 
 function useShopClock() {
@@ -209,3 +208,5 @@ export default function ShopUpdates() {
     </section>
   )
 }
+const BANNER_TEXT = 'Peanut Approved, Bishop Blamed — a deal can and will be reached. Be sure to ask for Hillbilly for his old fashioned barter.'
+const DEALS_NAME = 'Peanut Approved, Bishop Blamed'
