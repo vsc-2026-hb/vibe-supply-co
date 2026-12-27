@@ -64,3 +64,7 @@
 .rv-page{padding-top:110px}
 @media(max-width:1150px){.rv-header{top:54px}.rv-page{padding-top:150px}}
 @media(max-width:640px){.rv-header{top:76px}.rv-page{padding-top:220px}}
+
+.rv-page{padding-top:150px!important}@media(max-width:1150px){.rv-page{padding-top:175px!important}}@media(max-width:640px){.rv-page{padding-top:205px!important}}
+
+@media(max-width:640px){.rv-page{padding-top:260px!important}}
