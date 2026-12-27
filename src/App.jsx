@@ -6,7 +6,7 @@ import { STORE_HOURS, getStoreStatus } from './storeHours'
 import { MAPS_URL, STORE } from './storeLocation'
 import HempPages from './HempPages'
 import AgeGate from './AgeGate'
-import Catalog from './Catalog'; import Reviews from './Reviews'
+import Catalog from './Catalog'; import Reviews from './Reviews'; import { DealBar, StickyHeader, RevampHero, TrustStrip, MobileCallBar } from './Revamp.jsx'
 import { findHempProduct } from './hempProducts'
 
 const tumblers = [
@@ -1063,21 +1063,10 @@ export default function App() {
       <DailyBanner />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <main id="main-content">
-        <div className="letter-top" id="top">
-          <Header />
-          <LetterSection />
-        </div>
-        <Hero />
-        <ShopUpdates />
-        <Story />
-        <ProductRail />
-        <Catalog /><Reviews />
-        <Tumblers />
-        <CollaborationTeaser />
-        <Visit />
+        <DealBar /><StickyHeader /><RevampHero /><Reviews /><Catalog /><TrustStrip /><ShopUpdates /><Story /><ProductRail /><Tumblers /><CollaborationTeaser /><LetterSection /><Visit />
       </main>
       <Footer />
-      <MobileNavigation />
+      <MobileNavigation /><MobileCallBar />
     </>
   )
 }
