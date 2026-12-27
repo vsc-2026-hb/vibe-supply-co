@@ -22,9 +22,9 @@ export function categoryImage(category = '') {
 }
 
 export function DealBar() {
-return
+return(
   <div
-    className="rv-dealbar">{DEAL_BANNER}</div>
+    className="rv-dealbar">{DEAL_BANNER}</div>)
 }
 
 function goSearch(q) {
