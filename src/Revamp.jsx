@@ -22,7 +22,9 @@ export function categoryImage(category = '') {
 }
 
 export function DealBar() {
-  return <div className="rv-dealbar">A deal can and will be reached — come earn it or flip for it.</div>
+return
+  <div
+    className="rv-dealbar">{DEAL_BANNER}</div>
 }
 
 function goSearch(q) {
@@ -112,3 +114,5 @@ export function MobileCallBar() {
     </nav>
   )
 }
+
+const DEAL_BANNER = "Peanut Approved, Bishop Blamed — a deal can and will be reached when Hillbilly's there. Come earn it or flip for it."
