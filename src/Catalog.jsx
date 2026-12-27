@@ -96,5 +96,4 @@ export default function Catalog() {
       {browsing && visibleCount < filtered.length && <button type="button" className="catalog__more" onClick={() => setVisibleCount(visibleCount + PAGE_SIZE)}>Show more products</button>}
     </section>
   )
-}
-const CARD_FOOT = 'In shop today — ask for Hillbilly for his old fashioned barter.'
+}const CARD_FOOT = "In shop today — ask for Hillbilly, he's got the old fashion deals."
