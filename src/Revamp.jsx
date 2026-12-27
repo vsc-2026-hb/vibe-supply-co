@@ -79,7 +79,7 @@ export function RevampHero() {
       <div className="rv-hero-text">
         <p className="rv-kicker">Vibe Smoke &amp; Supply Co. · Punta Gorda, FL</p>
         <h1>A deal can and will be reached</h1>
-        <p className="rv-sub">Welcome in, neighbor. Classy shop, hillbilly welcome — come say hi to Hillbilly, Peanut, and the crew, and flip for your price.</p>
+        <p className="rv-sub">Welcome in, neighbor. Classy shop, hillbilly welcome — come say hi to Hillbilly, Peanut, and the crew.&#32;{TRUST_DEAL}.</p>
         <p className="rv-meta">Mon–Sat 12–9pm · Sun 12–6pm<br />5260 Duncan Rd, Punta Gorda, FL</p>
         <div className="rv-hero-actions">
           <a className="rv-btn rv-btn-orange" href={'tel:' + PHONE.replace(/-/g, '')}>Call {PHONE}</a>
@@ -99,7 +99,7 @@ export function TrustStrip() {
       <div><strong>★★★★★ 5.0</strong><span>Word around town</span></div>
       <div><strong>Veteran owned</strong><span>Proudly local in Punta Gorda</span></div>
       <div><strong>Peanut</strong><span>Our shop dog and best salesperson</span></div>
-      <div><strong>Neighborly welcome</strong><span>Come earn it or flip for it</span></div>
+      <div><strong>Neighborly welcome</strong><span>{TRUST_DEAL}</span></div>
     </section>
   )
 }
@@ -114,5 +114,6 @@ export function MobileCallBar() {
     </nav>
   )
 }
-
-const DEAL_BANNER = "Peanut Approved, Bishop Blamed — a deal can and will be reached when Hillbilly's there. Come earn it or flip for it."
+const DEAL_BANNER = 'Peanut Approved, Bishop Blamed — a deal can and will be reached. Be sure to ask for Hillbilly for his old fashioned barter.'
+const HERO_SUB = 'Family-owned in the heart of Punta Gorda — come say hi to Hillbilly, Peanut, and the crew. Be sure to ask for Hillbilly for his old fashioned barter.'
+const TRUST_DEAL = 'Be sure to ask for Hillbilly for his old fashioned barter'
