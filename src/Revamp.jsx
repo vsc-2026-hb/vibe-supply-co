@@ -55,7 +55,7 @@ export function StickyHeader() {
                 <button type="button" onClick={() => { setQ(p.name); setOpen(false); goSearch(p.name) }}>
                   <img src={categoryImage(p.category)} alt="" loading="lazy" />
                   <span><strong>{p.name}</strong><small>{p.category}</small></span>
-                  <span className="rv-suggest-price">${Number(p['sale price']).toFixed(2)}</span>
+                  <span className="rv-suggest-price">${Number(p.price).toFixed(2)}</span>
                 </button>
               </li>
             ))}
