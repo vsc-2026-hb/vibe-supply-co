@@ -59,3 +59,8 @@
 .rv-dealbar{display:flex!important;background:#ff7a22!important;color:#04112e!important;position:fixed!important;top:0;left:0;right:0;z-index:95!important;visibility:visible!important;opacity:1!important}
 .rv-page{padding-top:54px}
 @media(max-width:640px){.rv-page{padding-top:76px}}
+
+.rv-header{position:fixed!important;top:34px;left:0;right:0;z-index:94!important}
+.rv-page{padding-top:110px}
+@media(max-width:1150px){.rv-header{top:54px}.rv-page{padding-top:150px}}
+@media(max-width:640px){.rv-header{top:76px}.rv-page{padding-top:220px}}
