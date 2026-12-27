@@ -12,7 +12,7 @@ function stockStatus(stock) {
 function stockLabel(product) {
   const status = stockStatus(product.stock)
   if (status === 'out') return 'Out of stock'
-  if (status === 'low') return 'Low stock · only ' + product.stock + ' left'
+  if (status === 'low') return 'Low stock'
   return 'In stock'
 }
 function formatPrice(price) {
@@ -58,10 +58,10 @@ export default function Catalog() {
         <p>Pick a category to browse, or search everything in the shop. Stock as of Dec 6, 2026. In-store only — catalog only, no checkout.</p>
       </div>
       <div className="catalog__controls">
-        <label>Search products<input type="search" placeholder="Search 520 products…" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
+        <label>Search products<input type="search" placeholder="Search products…" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
         <label>Category<select value={category} onChange={(e) => setCategory(e.target.value)}><option value="">Pick a category</option>{sortedCategories.map((name) => <option key={name} value={name}>{name}</option>)}</select></label>
       </div>
-      <p className="catalog__count">{!browsing ? 'Pick a category below — ' + CATALOG_PRODUCTS.length + ' products in stock' : 'Showing ' + visible.length + ' of ' + filtered.length + ' matching products'}</p>
+      <p className="catalog__count">{!browsing ? 'Pick a category below' : 'Showing matching products'}</p>
       {browsing && <button type="button" className="catalog__more" onClick={() => { setCategory(''); setQuery('') }}>← All categories</button>}
       {!browsing ? (
         <>
@@ -70,11 +70,11 @@ export default function Catalog() {
               <button key={name} type="button" className="rv-tile" onClick={() => setCategory(name)}>
                 <img src={categoryImage(name)} alt="" loading="lazy" />
                 <span>{name}</span>
-                <small>{categoryCounts[name]} products</small>
+                 
               </button>
             ))}
           </div>
-          <button type="button" className="catalog__more" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>{showAll ? 'Show top categories' : 'All categories (' + sortedCategories.length + ')'}</button>
+          <button type="button" className="catalog__more" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>{showAll ? 'Show top categories' : 'All categories'}</button>
         </>
       ) : visible.length === 0 ? (
         <p className="catalog__empty">Nothing matches that yet — call the shop at 941-286-2750 and we will track it down.</p>
