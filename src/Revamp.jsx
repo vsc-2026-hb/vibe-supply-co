@@ -79,7 +79,7 @@ export function RevampHero() {
       <div className="rv-hero-text">
         <p className="rv-kicker">Vibe Smoke &amp; Supply Co. · Punta Gorda, FL</p>
         <h1>Let's find that discount or even a barter</h1>
-        <p className="rv-sub">Welcome in, neighbor. Classy shop, hillbilly welcome — come say hi to Hillbilly, Peanut, and the crew.&#32;{TRUST_DEAL}.</p>
+        <p className="rv-sub">Welcome in, neighbor. Classy shop, hillbilly welcome — come say hi to Hillbilly, Peanut, and the crew.&#32;{TRUST_DEAL}</p>
         <p className="rv-meta">Mon–Sat 12–9pm · Sun 12–6pm<br />5260 Duncan Rd, Punta Gorda, FL</p>
         <div className="rv-hero-actions">
           <a className="rv-btn rv-btn-orange" href={'tel:' + PHONE.replace(/-/g, '')}>Call {PHONE}</a>
