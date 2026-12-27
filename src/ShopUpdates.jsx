@@ -11,13 +11,7 @@ Approved,
 Bishop
 Blamed
 —
-a
-deal
-can
-and
-will
-be
-reached.
+Let's find that discount or even a barter.
 Be
 sure
 to
@@ -36,13 +30,7 @@ deals.`,
   Bishop
   Blamed
   —
-  a
-  deal
-  can
-  and
-  will
-  be
-  reached.
+  Let's find that discount or even a barter.
   Be
   sure
   to
