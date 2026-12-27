@@ -88,7 +88,7 @@ export default function Catalog() {
               <p className="catalog__brand">{product.brand} · {product.category}</p>
               <p className="catalog__price">{formatPrice(product.price)}</p>
               <p className="catalog__stock">{stockLabel(product)}</p>
-              <p className="rv-card-foot">In shop today — come flip for your price.</p>
+              <p className="rv-card-foot">{CARD_FOOT}</p>
             </li>
           ))}
         </ul>
@@ -97,3 +97,4 @@ export default function Catalog() {
     </section>
   )
 }
+const CARD_FOOT = 'In shop today — ask for Hillbilly for his old fashioned barter.'
