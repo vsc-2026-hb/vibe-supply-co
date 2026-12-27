@@ -1059,9 +1059,7 @@ export default function App() {
 
   return (
     <>
-      <AgeGate />
-      <DailyBanner />
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <AgeGate /> <a className="skip-link" href="#main-content">Skip to content</a>
       <main id="main-content">
         <DealBar /><StickyHeader /><RevampHero /><Reviews /><Catalog /><TrustStrip /><ShopUpdates /><Story /><ProductRail /><Tumblers /><CollaborationTeaser /><LetterSection /><Visit />
       </main>
