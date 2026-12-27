@@ -55,3 +55,7 @@
 .daily-banner-slide{font-size:15px;line-height:1.3;text-align:center;padding:6px 12px}
 .rv-header{top:54px}
 @media(max-width:640px){.daily-banner{height:76px}.daily-banner-space{height:76px}.daily-banner-slide{font-size:14px}.rv-header{top:76px}}
+
+.rv-dealbar{display:flex!important;background:#ff7a22!important;color:#04112e!important;position:fixed!important;top:0;left:0;right:0;z-index:95!important;visibility:visible!important;opacity:1!important}
+.rv-page{padding-top:54px}
+@media(max-width:640px){.rv-page{padding-top:76px}}
