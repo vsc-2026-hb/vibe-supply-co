@@ -3936,3 +3936,59 @@ body:has(.daily-banner) .store-status-tab {
   font-size: 1rem;
   line-height: 1.6;
 }
+/* Phones: both deal cards side by side so cards plus Enter the shop fit one screen. */@media (max-width: 559px) {
+  .age-gate {
+    padding: 0.5rem;
+  }
+
+  .age-gate__card {
+    padding: 0.85rem 0.85rem 1rem;
+    max-height: calc(100dvh - 1rem);
+  }
+
+  .age-gate__logo {
+    width: min(7.5rem, 40vw);
+    margin-bottom: 0.4rem;
+  }
+
+  .age-gate__title {
+    font-size: 1.7rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .age-gate__text {
+    font-size: 0.92rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .age-gate__deals {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .age-gate__deal {
+    border-width: 2px;
+  }
+
+  .age-gate__deal img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .age-gate__deal h3 {
+    font-size: 1.12rem;
+    line-height: 1.05;
+    margin: 0.5rem 0.55rem 0.15rem;
+  }
+
+  .age-gate__deal p {
+    font-size: 0.85rem;
+    line-height: 1.3;
+    margin: 0 0.55rem 0.55rem;
+  }
+
+  .age-gate__deal .age-gate__fineprint {
+    margin-top: -0.3rem;
+    font-size: 0.78rem;
+  }
+}
