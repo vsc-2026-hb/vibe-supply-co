@@ -109,6 +109,4 @@ export default function AgeGate() {
   )
 }
 const SPECIALS_NAME = 'Peanut Approved, Bishop Blamed'
-const SPECIALS_SUB = "Prices as marked in store. Be sure to ask for Hillbilly — he's got the old fashion deals."
-
-
+const SPECIALS_SUB = "Prices as marked in store. Be sure to ask for Hillbilly — he's got the old fashion deals. Let's find that discount or even a barter."
