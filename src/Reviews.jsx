@@ -3,6 +3,7 @@ import './reviews.css'
 
 const reviews = [
   { name: 'Sharla R.', text: 'Such a fun welcome just walking in. Great service. Beautiful shop. My new favorite go to.', feature: true },
+  { name: 'ACE of Spades', text: 'When I say above and beyond, that is an understatement. Hillbilly is the type of shop owner that makes you feel more than welcomed. His "VIBE" is literally warm and inviting. Come shop ladies and gentlemen, you won\'t be disappointed in the service you\'re experiencing 🙂.' },
   { name: 'Albert M.', text: 'The owner is just fantastic! The vibe is super!! Highly recommended!' },
   { name: 'Abbigail M.', text: 'Great place and amazing owner!! $5 vapes are unbeatable and great pre rolls!!! Amazing atmosphere and Peanut is the greatest salesperson!!' },
   { name: 'Lawrence L.', text: 'Downy too earth and loving vibes.' },
@@ -13,6 +14,7 @@ const reviews = [
   { name: 'Daniel O.', text: 'Best shop in PG veterans owned this is where ill be going nice pieces friendly staff with a great selection !!! Super nice store awesome prices' },
   { name: 'Mike G.', text: 'Had a amazing experience visiting the vibes vape shop the owner and his wife were great and had nothing but positive vibes will be my go to vape store in punta Gorda digital design grinder was my purchase and loved how we flipped a coin to make the price just right ✌️' },
   { name: 'Matlock', text: 'what to say this place answered my questions with honesty and hard facts great products and cool merchandise .. I liked it ...but that’s just coming from a normal guy ..' },
+  
   { name: 'Madison', text: 'amazing people, always welcoming! great prices as well.. definitely recommend!! go support them' },
   { name: 'Shayla B.', text: 'This is a very amazing place, very nice people, calm environment, workers are very nice and funny.i love how welcoming this place is overall great.' },
 ]
@@ -36,7 +38,7 @@ export default function Reviews() {
             </article>
           ))}
         </div>
-        <button type="button" className="wat-expand" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Show fewer reviews' : 'See all 13 reviews'}</button>
+        <button type="button" className="wat-expand" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Show fewer reviews' : 'See all 14 reviews'}</button>
         <div className="wat-foot">
           5260 Duncan Rd, Punta Gorda, FL · 941-286-2750
           <br /> Mon–Sat 12–9pm · Sun 12–6pm · 21+ with valid ID
